@@ -167,7 +167,7 @@ class _OpenTo66AppState extends ConsumerState<OpenTo66App> {
   Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     return MaterialApp.router(
-      title: 'openTO66',
+      title: 'TOGG CONTROL',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
