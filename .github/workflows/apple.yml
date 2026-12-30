@@ -1,8 +1,7 @@
 name: Apple
 
-# Mac'te derlenir ve uzun sürer: yalnızca elle veya iOS/saat dosyaları değişince
-# çalışır. Bu depo hazır derleme paylaşmaz; IPA yalnızca forklarda, elle
-# başlatılınca çıktı olarak verilir.
+# Apple derlemesi macOS üzerinde çalışır. iPhone IPA'sı başarılı ve imzasız
+# derlemeden sonra artifact olarak yayımlanır; cihaza kurmadan önce imzalanmalıdır.
 on:
   workflow_dispatch:
     inputs:
