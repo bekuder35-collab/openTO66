@@ -39,7 +39,7 @@ String _themeModeToString(ThemeMode m) => switch (m) {
 ThemeMode _themeModeFromString(String? s) => switch (s) {
   'light' => ThemeMode.light,
   'dark' => ThemeMode.dark,
-  _ => ThemeMode.system,
+  _ => ThemeMode.dark,
 };
 
 class ThemeModeNotifier extends StateNotifier<ThemeMode> {
