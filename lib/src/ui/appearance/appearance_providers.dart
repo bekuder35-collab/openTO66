@@ -39,6 +39,7 @@ String _themeModeToString(ThemeMode m) => switch (m) {
 ThemeMode _themeModeFromString(String? s) => switch (s) {
   'light' => ThemeMode.light,
   'dark' => ThemeMode.dark,
+  'system' || null => ThemeMode.system,
   _ => ThemeMode.system,
 };
 

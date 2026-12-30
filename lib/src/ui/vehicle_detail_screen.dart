@@ -95,6 +95,16 @@ class _VehicleDetailBody extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(
+                      'TOGG CONTROL  /  DIGITAL COCKPIT',
+                      style: t.rowSub.copyWith(
+                        color: t.blue,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.15,
+                        fontSize: 10,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
                     Text(model.displayName, style: t.modelTitle),
                     if (shown != null) ...[
                       const SizedBox(height: 2),

@@ -52,7 +52,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>openTO66</string>
+	<string>TOGG CONTROL</string>
 	<!-- Siri cümlelerinde uygulama adı yerine söylenebilecek adlar (en çok 3). -->
 	<key>INAlternativeAppNames</key>
 	<array>
@@ -82,7 +82,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>openTO66</string>
+	<string>TOGG CONTROL</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

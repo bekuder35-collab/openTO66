@@ -1,8 +1,7 @@
 name: Apple
 
-# Mac'te derlenir ve uzun sürer: yalnızca elle veya iOS/saat dosyaları değişince
-# çalışır. Bu depo hazır derleme paylaşmaz; IPA yalnızca forklarda, elle
-# başlatılınca çıktı olarak verilir.
+# Apple derlemesi macOS üzerinde çalışır. iPhone IPA'sı başarılı ve imzasız
+# derlemeden sonra artifact olarak yayımlanır; cihaza kurmadan önce imzalanmalıdır.
 on:
   workflow_dispatch:
     inputs:
@@ -18,14 +17,14 @@ on:
   pull_request:
     paths:
       - "ios/**"
+      - "lib/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "assets/**"
       - ".github/workflows/apple.yml"
 
 permissions:
   contents: read
-
-concurrency:
-  group: apple-${{ github.ref }}
-  cancel-in-progress: true
 
 env:
   FLUTTER_VERSION: "3.47.4"
@@ -145,14 +144,14 @@ jobs:
 
       # İmzasızdır: cihaza kurulmadan önce kendi Apple hesabınızla imzalanmalıdır.
       - name: IPA paketle
-        if: github.event_name == 'workflow_dispatch' && github.event.repository.fork
+        if: success()
         run: |
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/"
           cd "$RUNNER_TEMP/ipa" && zip -qry openTO66-imzasiz.ipa Payload
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && github.event.repository.fork
+        if: success()
         with:
           name: openTO66-imzasiz-ipa
           path: ${{ runner.temp }}/ipa/openTO66-imzasiz.ipa
