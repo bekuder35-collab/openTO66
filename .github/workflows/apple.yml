@@ -27,10 +27,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: apple-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   FLUTTER_VERSION: "3.47.4"
 
