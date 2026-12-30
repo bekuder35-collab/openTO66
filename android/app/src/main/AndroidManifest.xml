@@ -38,7 +38,7 @@
         android:maxSdkVersion="32"/>
 
     <application
-        android:label="openTO66"
+        android:label="TOGG CONTROL"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
