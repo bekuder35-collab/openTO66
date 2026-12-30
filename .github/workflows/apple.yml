@@ -18,6 +18,10 @@ on:
   pull_request:
     paths:
       - "ios/**"
+      - "lib/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "assets/**"
       - ".github/workflows/apple.yml"
 
 permissions:
