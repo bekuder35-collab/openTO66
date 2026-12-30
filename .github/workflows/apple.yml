@@ -149,14 +149,14 @@ jobs:
 
       # İmzasızdır: cihaza kurulmadan önce kendi Apple hesabınızla imzalanmalıdır.
       - name: IPA paketle
-        if: github.event_name == 'workflow_dispatch' && github.event.repository.fork
+        if: success()
         run: |
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/"
           cd "$RUNNER_TEMP/ipa" && zip -qry openTO66-imzasiz.ipa Payload
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && github.event.repository.fork
+        if: success()
         with:
           name: openTO66-imzasiz-ipa
           path: ${{ runner.temp }}/ipa/openTO66-imzasiz.ipa
